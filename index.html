@@ -245,6 +245,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-b
 .hub-dock .row .btn{padding:0 calc(10 * var(--u));font-size:calc(14 * var(--u))}
 @media (max-width:400px){#topbar .chip{padding:calc(5 * var(--u)) calc(9 * var(--u));font-size:calc(13 * var(--u));gap:calc(4 * var(--u))}#topbar{gap:calc(4 * var(--u))}}
 @media (max-height:480px){.steps{display:none}.cv-q{display:none}#scrResult.rush .qg{display:none}}
+@media (orientation:landscape) and (max-aspect-ratio:3/2){.screen.cv{flex-direction:column;align-items:center;justify-content:space-between}.screen.cv .cv-top{flex:none;align-items:center;text-align:center}.screen.cv .cv-bot{flex:none;align-items:center}}
 </style>
 </head>
 <body>
@@ -2700,6 +2701,20 @@ Object.assign(I18N.en,{settingsBtn:'Settings',daily:'Daily bonus',rushBtn:'60-Se
 
 boot();
 if(new URLSearchParams(location.search).get('debug')==='1')window.__wax={rushAdd,drawCard,shareUrl,shareText,startRush,rankOf,setItem,itemGroup,enterSlot,readSlot,setTitleView,titleView:()=>titleView,curSlot:()=>curSlot,curLv:()=>curLv,rollOrder,checkAch,ORD,tool:()=>curTool,photoOn:()=>photo.on,holdN:()=>holds.length,autoAssist,openMenu,claimDaily,brokenPopup,bossPopup,save,showRewardAd,ITEMS,toast,applyRoom,levelInfo,S,CONFIG,ball,state:()=>state,phase:()=>phase,combo,round,loose,startRound,debN:()=>debN,pointers,pressAt,releaseP,moveP,renderer,setState,selectTool,nextBall,info:()=>({tier:qTier,pr:prCur,fps:1000/fpsEMA,cpuMs:cpuEMA,cpuMax:cpuMax,resetCpu:()=>{cpuMax=0},left:ball.left,total:ball.total,debN,loose:loose.length,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures,calls:renderer.info.render.calls,tris:renderer.info.render.triangles})};
+</script>
+<style>#dpHook{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vmin;padding:6vmin;box-sizing:border-box;text-align:center;word-break:keep-all;color:#fff;background:radial-gradient(ellipse at center,rgba(8,6,24,.45),rgba(8,6,24,.82));font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;cursor:pointer;transition:opacity .25s;touch-action:none;user-select:none;-webkit-user-select:none}#dpHook.off{opacity:0}#dpHook b{font-size:min(11vw,13vh);font-weight:900;line-height:1.1;text-shadow:0 .08em 0 #000;animation:dpPop .45s cubic-bezier(.2,1.7,.4,1) both}#dpHook strong{font-size:min(6vw,7vh);font-weight:900;line-height:1.3;color:#1a1030;background:#ffe14d;border-radius:.4em;padding:.25em .6em;transform:rotate(-2deg);animation:dpShake 1.1s ease-in-out .45s infinite}#dpHook small{font-size:max(12px,min(3.4vw,3.4vh));opacity:.75}@keyframes dpPop{from{transform:scale(1.5)}to{transform:scale(1)}}@keyframes dpShake{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.05)}}</style>
+<div id="dpHook"><strong>이 안에 뭐가 들었을까?</strong><b>왁스볼 공장</b><small>탭하면 바로 시작</small></div>
+<script>
+(()=>{
+const el=document.getElementById('dpHook');
+if(/[?&]nohook/.test(location.search)){el.remove();return;}
+let done=false;
+const close=()=>{if(done)return;done=true;el.classList.add('off');setTimeout(()=>{el.remove();removeEventListener('keydown',key,true);},260);};
+const key=e=>{e.stopImmediatePropagation();e.preventDefault();close();};
+addEventListener('keydown',key,true);
+['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(v=>el.addEventListener(v,e=>{e.stopPropagation();if(v==='click'||v==='touchend'){e.preventDefault();close();}},{passive:false}));
+setTimeout(close,2600);
+})();
 </script>
 </body>
 </html>
