@@ -1,0 +1,14 @@
+@font-face{font-family:"Title";src:url(../assets/title.woff2) format("woff2");font-display:block}
+.btn,.screen h2,.cv-logo,.phead b,.cv-tag{font-family:Title,system-ui,sans-serif;font-weight:400}
+.screen.cv{background:linear-gradient(180deg,rgba(255,240,196,.5) 0,rgba(255,240,196,0) 34%,rgba(120,70,20,0) 66%,rgba(120,70,20,.6) 100%)}
+.sign{position:relative;margin-top:calc(26*var(--u));padding:calc(12*var(--u)) calc(30*var(--u)) calc(14*var(--u));background:repeating-linear-gradient(178deg,#a86c34 0 9px,#9d632d 9px 18px);border:calc(5*var(--u)) solid #4a2a0e;border-radius:calc(16*var(--u));transform:rotate(-2.5deg);box-shadow:0 calc(7*var(--u)) 0 #3b210b}
+.sign::before,.sign::after{content:"";position:absolute;top:calc(-46*var(--u));width:calc(6*var(--u));height:calc(44*var(--u));background:#4a2a0e}.sign::before{left:20%}.sign::after{right:20%}
+.screen .cv-logo,.screen.cv .cv-logo{display:flex;flex-direction:column;align-items:center;font-size:calc(66*var(--u));line-height:.98;letter-spacing:-.01em;background:none;color:#fff3cf;filter:none;-webkit-text-fill-color:#fff3cf;text-shadow:0 calc(4*var(--u)) 0 #4a2a0e}
+.cv-logo span+span{color:#ffcf3f;-webkit-text-fill-color:#ffcf3f}
+.screen .cv-tag{font-size:calc(22*var(--u));opacity:1;color:#4a2a0e;margin-top:calc(14*var(--u));background:#fff6dc;padding:calc(7*var(--u)) calc(16*var(--u)) calc(6*var(--u));border-radius:calc(14*var(--u));position:relative}
+.screen .cv-tag::after{content:"";position:absolute;left:24%;bottom:calc(-12*var(--u));border:calc(7*var(--u)) solid transparent;border-top-color:#fff6dc}
+#rushHud{top:calc(var(--sat) + 100*var(--u))}#rushHud .rt{background:rgba(74,42,14,.82);border-radius:999px;padding:0 calc(16*var(--u))}#midInfo #comboNum{text-shadow:0 2px 0 #4a2a0e}#hud.rush #quip{margin-top:calc(98*var(--u))}
+#quip{background:#fff6dc;color:#4a2a0e;text-shadow:none}
+.cv-banner{color:#4a2a0e;background:#ffe9a8}
+.btn{box-shadow:0 calc(5*var(--u)) 0 rgba(60,32,8,.75)}
+@media (max-height:480px){.sign{margin-top:0}.screen .cv-logo,.screen.cv .cv-logo{font-size:calc(46*var(--u))}}
