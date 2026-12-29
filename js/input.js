@@ -105,7 +105,6 @@ lastPX=rectL+(projV.x*0.5+0.5)*camW;lastPY=rectT+(-projV.y*0.5+0.5)*camH;
 }
 window.addEventListener('keydown',e=>{
 if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'))return;
-if(bus.rebind&&bus.rebind(e))return;
 const a=actionOf(e.code);
 if(!a)return;
 if(e.code==='Space'||a==='left'||a==='right'||a==='up'||a==='down')e.preventDefault();

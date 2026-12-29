@@ -77,9 +77,8 @@ $('btnSlots').addEventListener('click',()=>{sfxClick();if(saveTimer){clearTimeou
 $('btnSlotBack').addEventListener('click',()=>{sfxClick();setTitleView(curSlot>0?'title':'cover')});
 function boot(){
 const mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4;
-qTier=(mem<=3||cores<=4)?'low':((window.devicePixelRatio||1)>=3?'medium':'high');
-if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&qTier==='high')qTier='medium';
-if(S.quality!=='auto')qTier=S.quality;
+baseTier=(mem<=3||cores<=4)?'low':/Android|iPhone|iPad/i.test(navigator.userAgent)?'medium':'high';
+qTier=baseTier;
 applyLang();
 applyRarColors();
 applyTier();

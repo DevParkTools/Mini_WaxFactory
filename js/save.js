@@ -79,7 +79,7 @@ function say(kind){const arr=QUIP[S.lang][kind]||QUIP.ko[kind];if(!arr)return;co
 const canvas=$('gl');
 let renderer;
 try{
-renderer=new THREE.WebGLRenderer({canvas,antialias:Math.min(window.devicePixelRatio||1,2)<=1.5,powerPreference:'high-performance',alpha:false,stencil:false});
+renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false,stencil:false});
 }catch(e){showError('WebGL: '+e.message)}
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;

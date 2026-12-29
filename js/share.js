@@ -102,7 +102,6 @@ $('btnPSet').addEventListener('click',()=>{sfxClick();openSettings()});
 $('btnKeys').addEventListener('click',()=>{sfxClick();openKeys()});
 $('btnPKeys').addEventListener('click',()=>{sfxClick();openKeys()});
 $('btnPPhoto').addEventListener('click',()=>{sfxClick();startPhoto()});
-$('setClose').addEventListener('click',()=>{sfxClick();closeSettings()});
 $('keysClose').addEventListener('click',()=>{sfxClick();overlay('Keys',false)});
 $('menuClose').addEventListener('click',()=>{sfxClick();overlay('Menu',false);hudUpdate()});
 

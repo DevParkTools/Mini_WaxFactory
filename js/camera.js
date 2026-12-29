@@ -23,12 +23,13 @@ const dH=need/Math.tan(hf/2);
 fitDist=Math.max(dV,dH);
 }
 let needResize=true,prCur=1,qTier='medium';
-const QUAL={low:{pr:1,shadow:false,deb:'low',sm:512},medium:{pr:1.5,shadow:true,deb:'medium',sm:1024},high:{pr:2,shadow:true,deb:'high',sm:2048}};
-function currentPR(){
-const q=QUAL[qTier];
-return clamp(Math.min(window.devicePixelRatio||1,q.pr,CONFIG.pixelRatioCap)*(S.res/100)*prAuto,CONFIG.pixelRatioMin,CONFIG.pixelRatioCap);
+const QUAL={low:{shadow:false,deb:'low',sm:512},medium:{shadow:true,deb:'medium',sm:1024},high:{shadow:true,deb:'high',sm:2048}};
+let baseTier='medium';
+const TIER_ORDER=['high','medium','low'];
+function applyAuto(){
+qTier=TIER_ORDER[Math.min(2,TIER_ORDER.indexOf(baseTier)+fxTier())];
+applyTier();
 }
-let prAuto=1;
 function applyTier(){
 const q=QUAL[qTier];
 debCap=CONFIG.debris.cap[q.deb];
@@ -43,7 +44,7 @@ needResize=false;
 const app=$('app');
 camW=Math.max(1,app.clientWidth);camH=Math.max(1,app.clientHeight);
 const r=canvas.getBoundingClientRect();rectL=r.left;rectT=r.top;
-prCur=currentPR();
+prCur=DPQuality.ratio;
 renderer.setPixelRatio(prCur);
 renderer.setSize(camW,camH,false);
 camera.aspect=camW/camH;

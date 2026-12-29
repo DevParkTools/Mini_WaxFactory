@@ -12,3 +12,5 @@
 .cv-banner{color:#4a2a0e;background:#ffe9a8}
 .btn{box-shadow:0 calc(5*var(--u)) 0 rgba(60,32,8,.75)}
 @media (max-height:480px){.sign{margin-top:0}.screen .cv-logo,.screen.cv .cv-logo{font-size:calc(46*var(--u))}}
+.touch #btnCKeys,.touch #btnKeys,.touch #btnPKeys,.touch #btnFs{display:none}
+#menuTabs .btn,#menuBody .btn,#hubInfo .btn,#scrTitle .btn,.slotRow .btn{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800}

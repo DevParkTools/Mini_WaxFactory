@@ -33,7 +33,7 @@ sfxClick();
 $('btnPExit').addEventListener('click',()=>{exitPhoto();sfxClick()});
 window.addEventListener('keydown',e=>{
 if(e.code==='KeyP'&&!e.repeat&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){if(photo.on)exitPhoto();else if(state==='play')startPhoto()}
-else if(e.code==='Escape'&&photo.on&&!rebindAction){exitPhoto();e.stopImmediatePropagation()}
+else if(e.code==='Escape'&&photo.on){exitPhoto();e.stopImmediatePropagation()}
 else if((e.key==='?'||e.code==='KeyH')&&state!=='play'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA')openKeys();
 },true);
 

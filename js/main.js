@@ -6,7 +6,7 @@ if(s==='pause'||s==='play'||s==='title'){if(AU.ctx&&AU.ctx.state==='suspended'&&
 });
 
 const fpsBox=$('fpsBox');
-let govT=0,govBad=0,govGood=0,fpsShowT=0;
+let fpsShowT=0;
 bus.on('frame',(rdt,elapsed)=>{
 if(S.showFps){
 fpsShowT+=rdt;
@@ -16,23 +16,6 @@ const ri=renderer.info;
 fpsBox.textContent=Math.round(1000/fpsEMA)+' fps | '+qTier+' x'+prCur.toFixed(2)+(debugOn?' | dc '+ri.render.calls+' tri '+ri.render.triangles+' deb '+debN:'');
 }
 }
-if(state!=='play'&&state!=='title')return;
-govT+=elapsed;
-if(govT<CONFIG.gov.windowMs)return;
-govT=0;
-const target=S.fps==='30'?33.3:16.7,G=CONFIG.gov;
-if(fpsEMA>target*G.badRatio){
-govGood=0;govBad++;
-if(govBad>=2){
-govBad=0;
-if(prAuto>0.72){prAuto=Math.max(0.6,prAuto-G.downStep);needResize=true}
-else if(S.quality==='auto'&&qTier!=='low'){qTier=qTier==='high'?'medium':'low';prAuto=0.9;applyTier()}
-else if(prAuto>0.55){prAuto-=G.downStep;needResize=true}
-}
-}else if(fpsEMA<target*G.goodRatio){
-govBad=0;govGood++;
-if(govGood>=G.upAfter&&prAuto<1){govGood=0;prAuto=Math.min(1,prAuto+G.upStep);needResize=true}
-}else{govBad=0;govGood=0}
 });
 
 const debugOn=new URLSearchParams(location.search).get('debug')==='1';
