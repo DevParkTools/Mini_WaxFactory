@@ -10,6 +10,7 @@ DPSettings.setup({
     setRow('sound', 'range', '전체 소리', beetleSet, 'master', { key: 'master', max: 100, step: 5, format: pctInt }),
     setRow('sound', 'range', '배경음', beetleSet, 'bgm', { key: 'bgm', max: 100, step: 5, format: pctInt }),
     setRow('sound', 'range', '효과음', beetleSet, 'sfx', { key: 'sfx', max: 100, step: 5, format: pctInt, done: sfxClick }),
+    setFlag('screen', '특수 효과', () => GFX, 'on', { hint: '꺼지면 화면이 단순해지고 배터리를 아낍니다' }),
     setRow('screen', 'range', '화면 흔들림', beetleSet, 'shake', { max: 100, step: 5, format: pctInt }),
     setRow('screen', 'range', '효과 양', beetleSet, 'particles', { key: 'particles', min: 25, max: 150, step: 5, format: pctInt }),
     setFlag('screen', '그림자', beetleSet, 'shadows', { key: 'shadows' }),

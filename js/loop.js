@@ -38,7 +38,9 @@ if(quipT<=0&&quipOn){quipEl.classList.remove('on');quipOn=false}
 updateCamera(rdt);
 syncDebris();
 hudUpdate();
+Look.step(rdt);
 renderer.render(scene,camera);
+Look.post();
 bus.emit('frame',rdt,elapsed);
 const cm=performance.now()-c0;
 cpuEMA=lerp(cpuEMA,cm,0.05);if(cm>cpuMax)cpuMax=cm;

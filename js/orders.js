@@ -78,8 +78,8 @@ scene.add(crateMesh);scene.add(lampMesh);
 }
 function applyRoom(i){
 const r=ROOMS[i];
-scene.background.setHex(r.bg);scene.fog.color.setHex(r.bg);
 roomMats.floor.color.setHex(r.floor);roomMats.disk.color.setHex(r.disk);roomMats.wall.color.setHex(r.wall);
+Look.room(i);
 hemi.color.setHex(r.hemiS);hemi.groundColor.setHex(r.hemiG);
 keyLight.color.setHex(r.key);keyLight.intensity=r.ki;rimLight.color.setHex(r.rim);fillLight.color.setHex(r.fill);
 for(let j=0;j<18;j++){tmpCol.setHex(r.crate[j%3]);tmpCol.offsetHSL(0,0,((j*37)%10-5)*0.01).multiplyScalar(0.62);crateMesh.setColorAt(j,tmpCol)}
