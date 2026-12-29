@@ -75,6 +75,6 @@ const cy=ball.R*(portrait?0.62:0.9);
 lookT.set(0,lerp(cy,ball.R,camBlend),0);
 camera.position.set(lookT.x+nx,lookT.y+Math.sin(p)*dist+ny,lookT.z+Math.cos(p)*dist);
 camera.lookAt(lookT);
-const fov=CONFIG.camera.fov-fovPunch*6;
+const fov=CONFIG.camera.fov-fovPunch*2;
 if(Math.abs(camera.fov-fov)>0.01){camera.fov=fov;camera.updateProjectionMatrix()}
 }

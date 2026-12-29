@@ -16,7 +16,7 @@ gravity:15,
 restitution:0.3,
 floorY:0,
 tableRadius:5,
-camera:{fov:40,pitch:0.36,fit:1.72,shake:0.05},
+camera:{fov:40,pitch:0.36,fit:1.72,shake:0.025},
 palette:[0x9a6230,0xb07a3a,0x7d5a2c,0x8a7a34,0x6f4a26,0xa8683c,0x94703a,0xc08a4a],
 ball:{core:0.42,sub:3,hp:3},
 tools:{

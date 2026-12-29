@@ -97,7 +97,6 @@ if(nch&&nch.att&&nch.layer===nc.top)applyDamage(nch,dmg*tool.splash,tool,tk,p,fa
 }
 spawnDebris(px,py,pz,nx,ny,nz,tool.spd,tool.deb[1],layerCol,tool.deb[0]);
 trauma=Math.min(1,trauma+tool.shake*0.5);
-if(tool.shake>0.5)Look.kick(tool.shake*0.8);
 ball.squash=Math.min(1,ball.squash+tool.shake*0.6+0.1);
 comboAdd(tool.gain);
 if(tk!=='hand'&&tool.dur){

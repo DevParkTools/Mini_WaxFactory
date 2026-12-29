@@ -1,7 +1,6 @@
 'use strict';
 const Look=(()=>{
 const skyFx=GFX.sky(renderer,scene);
-const blur=GFX.radial(renderer);
 const ao=GFX.ssao(renderer,scene,0.55,1.4);
 const SKY=[
 {top:'#5fb0d8',bottom:'#ffdf9a',sunColor:'#ffd27a',sun:[0.32,0.3,-1],cover:0.46},
@@ -23,13 +22,11 @@ for(let l=0;l<matSets.length;l++)for(let k=0;k<3;k++)GFX.triplanar(matSets[l][k]
 let turn=0;
 return{
 room(i){const s=SKY[i];skyFx.bake(s);scene.fog.color.set(s.bottom);flare.mat.uniforms.uCol.value.set(s.sunColor);},
-kick(v){blur.kick(Math.min(1,v));},
 step(dt){
 turn+=dt*0.0008;
 skyFx.turn(turn);
 flare.mesh.visible=GFX.level()<2;
-blur.step(dt);
 },
-post(){ao.draw(camera);if(S.shake!==0&&S.shake!==false)blur.full(blur.k,0.5,0.5);}
+post(){ao.draw(camera);}
 };
 })();
