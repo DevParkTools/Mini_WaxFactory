@@ -10,7 +10,8 @@ let rebindAction=null,uiS=1;
 function keyLabel(c){return c.replace(/^Key/,'').replace(/^Digit/,'').replace('Arrow','').replace('Escape','Esc')}
 function renderSettings(){
 const body=$('setBody');
-body.innerHTML='';
+body.innerHTML='<i></i>';
+Versus.rotateButton('btn',body.firstChild);
 for(let gi=0;gi<SET_UI.length;gi++){
 const grp=SET_UI[gi];
 body.appendChild(el('h3','sgh',t('g_'+grp.g)));

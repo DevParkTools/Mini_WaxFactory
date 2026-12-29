@@ -22,3 +22,4 @@ Versus.setup({
   }
 });
 Versus.button('btn alt cv-go', '⚔️ 감정사 대전', $('btnRush'));
+Versus.rotateTitle($('scrCover'));
